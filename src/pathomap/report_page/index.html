@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe results · pathomap</title>
+<style>
+<!--style-->
+</style>
+</head>
+<body>
+<div class="top-sticky">
+  <nav class="navbar" aria-label="Sections">
+    <span class="brand">Probe results</span>
+    <button class="tab" type="button" data-section="sec-top">Top runs</button>
+    <button class="tab" type="button" data-section="sec-heat">Heatmaps</button>
+    <button class="tab" type="button" data-section="sec-pairs">Paired</button>
+    <button class="tab" type="button" data-section="sec-runs">Runs</button>
+    <span class="sp"></span>
+    <div class="meta"><span class="pill" id="provenance-pill"></span></div>
+  </nav>
+
+  <header class="controls" aria-label="Filters">
+    <div class="ctl-row" id="filters"></div>
+    <div class="ctl-row">
+      <div class="ctl"><span class="lbl">Metric</span><div class="seg" role="tablist" aria-label="Metric" id="metric-tabs"></div></div>
+      <div class="ctl"><label class="lbl" for="min-cases">Min cases</label><input class="input num-input" id="min-cases" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="ctl"><span class="lbl">Chance</span><label class="check"><input type="checkbox" id="lift"> <span>Lift over chance</span></label></div>
+      <span class="sp"></span>
+      <button class="btn" type="button" id="reset">Reset filters</button>
+    </div>
+    <p class="scope-line" id="scope-line" aria-live="polite"></p>
+  </header>
+</div>
+
+<main class="views">
+  <section class="card view-wide" id="sec-top" aria-labelledby="top-title">
+    <header class="card-head">
+      <div><h2 id="top-title">Top runs</h2><p class="sub" id="top-sub"></p></div>
+      <div class="ctl ctl-inline"><label class="lbl" for="top-n">Show</label><select class="input" id="top-n"><option>10</option><option>20</option><option>50</option><option>100</option></select></div>
+    </header>
+    <div id="top-chart"></div>
+  </section>
+
+  <section class="card" id="sec-heat" aria-labelledby="pivot0-title" data-pivot="0">
+    <header class="card-head">
+      <div><h2 id="pivot0-title" class="card-title"></h2><p class="sub pivot-sub"></p></div>
+      <div class="pivot-controls"></div>
+    </header>
+    <div class="pivot-body"></div>
+  </section>
+
+  <section class="card" aria-labelledby="pivot1-title" data-pivot="1">
+    <header class="card-head">
+      <div><h2 id="pivot1-title" class="card-title"></h2><p class="sub pivot-sub"></p></div>
+      <div class="pivot-controls"></div>
+    </header>
+    <div class="pivot-body"></div>
+  </section>
+
+  <section class="card view-wide" id="sec-pairs" aria-labelledby="pairs-title">
+    <header>
+      <h2 id="pairs-title">Paired comparisons</h2>
+      <p class="sub">Each dot is one run under value A (x) and the run that differs from it only on the compared axis (y). Above the diagonal, B scores higher. The filter on the compared axis does not apply here.</p>
+    </header>
+    <div class="pairs" id="pairs"></div>
+  </section>
+
+  <section class="card view-wide" id="sec-runs" aria-labelledby="table-title">
+    <header class="card-head">
+      <div><h2 id="table-title">Runs</h2><p class="sub">Click a row for its details. Click a column to sort.</p></div>
+      <input class="input search" id="search" type="search" placeholder="Find in table (key or reason)" aria-label="Find in table">
+    </header>
+    <div class="table-scroll"><table class="t runs" id="runs"></table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <p class="footnote" id="provenance"></p>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<script id="report-data" type="application/json"><!--data--></script>
+<script id="report-app">
+<!--script-->
+</script>
+</body>
+</html>
